@@ -114,7 +114,10 @@ body.argon-xd-front-page #primary {
 
 /* 右侧产品卡：图标 → 名称 → 一句话 → 两个出口 */
 .front-page-hero-product {
-	background: #fff;
+	background:
+		radial-gradient(ellipse 80% 75% at 100% 0%, rgba(120, 137, 230, .13), transparent 78%),
+		radial-gradient(ellipse 75% 65% at 0% 100%, rgba(177, 192, 241, .11), transparent 80%),
+		linear-gradient(145deg, #fff 30%, #fafbff 100%);
 	border: 1px solid rgba(23, 43, 77, .07);
 	border-radius: 26px;
 	color: #172b4d;
@@ -335,4 +338,34 @@ html.darkmode .front-page-entry {
 	position: absolute;
 	white-space: nowrap;
 	width: 1px;
+}
+
+/* Makerflow text-only entrance. */
+.front-page-makerflow-row {
+ align-items: center;
+ background: radial-gradient(ellipse 75% 140% at 100% 0%, rgba(116, 91, 220, .42), transparent 72%), #18213b;
+ border-radius: 26px;
+ color: #fff;
+ display: flex;
+ gap: 32px;
+ justify-content: space-between;
+ margin-top: 22px;
+ min-height: 170px;
+ padding: 32px 40px;
+}
+.front-page-makerflow-copy h2 {
+ color: #fff;
+ font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+ font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+ font-weight: 500;
+ letter-spacing: .045em;
+ line-height: 1.25;
+ margin: 7px 0;
+}
+.front-page-makerflow-kicker { color: #b9b3fb; font-size: .67rem; font-weight: 700; letter-spacing: .18em; }
+.front-page-makerflow-copy p { color: #c7cee1; font-size: .94rem; line-height: 1.7; margin: 0; }
+.front-page-makerflow-link { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; flex: none; font-size: .9rem; font-weight: 650; padding: 11px 19px; }
+.front-page-makerflow-link:hover { background: #fff; color: #18213b; text-decoration: none; }
+@media(max-width:575px) {
+ .front-page-makerflow-row { align-items: flex-start; border-radius: 20px; flex-direction: column; gap: 22px; padding: 28px; }
 }

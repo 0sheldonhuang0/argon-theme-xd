@@ -57,6 +57,11 @@ get_header();
 					</div>
 				</div>
 
+				<div class="front-page-makerflow-row">
+					<div class="front-page-makerflow-copy"><span class="front-page-makerflow-kicker">A WORKFLOW FOR MAKERS</span><h2>Makerflow</h2><p><?php esc_html_e( '让灵感落地，让创造持续发生。把想法、行动与作品连接起来。', 'argon' ); ?></p></div>
+					<a class="front-page-makerflow-link" href="https://xd.sh.cn/mf/"><?php esc_html_e( '探索 Makerflow', 'argon' ); ?> <span aria-hidden="true">↗</span></a>
+				</div>
+
 				<nav class="front-page-entry-grid" aria-label="<?php esc_attr_e( '站点入口', 'argon' ); ?>">
 					<a class="front-page-entry" href="<?php echo esc_url( $articles_url ); ?>"><span>BLOG</span><strong><?php esc_html_e( '文章', 'argon' ); ?></strong></a>
 					<a class="front-page-entry" href="<?php echo esc_url( $about_url ); ?>"><span>ABOUT</span><strong><?php esc_html_e( '关于', 'argon' ); ?></strong></a>
