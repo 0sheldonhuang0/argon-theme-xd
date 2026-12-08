@@ -1,19 +1,12 @@
 <?php
 /**
- * 首页：定位一句 + 主推产品一屏。
+ * 首页：定位说明 + 主推产品一屏。
  *
- * 左边实心块是「青少年科创与教育产品开发」的定位说明（入口指向 STEM 教育分类），
- * 右边白卡固定放法语记忆 FRMEMO，下面是文章 / 关于两个入口。
+ * 左边宽卡展示法语记忆 FRMEMO；
+ * 右边窄卡展示产品主张与简短说明，下面是文章 / 关于两个入口。
  *
  * @package Argon
  */
-
-/* 「了解更多」= STEM 教育分类（making/stem）；拿不到就退回固定路径。
-   和个人定位保持一致：青少年科创、智能硬件、教育产品开发。 */
-$stem_category = get_category_by_slug( 'stem' );
-$stem_url      = $stem_category
-	? get_category_link( $stem_category )
-	: home_url( '/category/making/stem/' );
 
 /* 「文章」= WordPress 默认的全站文章列表（原来就是首页在渲染的那个列表）。
    首页改成 hero 之后，列表被挂在 /articles/，路由见 functions.php。
@@ -22,6 +15,7 @@ $articles_url = get_option( 'permalink_structure' )
 	? home_url( '/articles/' )
 	: home_url( '/?xd_articles=1' );
 
+$more_url  = $articles_url;
 $about_url = home_url( '/about/' );
 
 get_header();
@@ -39,18 +33,7 @@ get_header();
 		<section class="front-page-hub" aria-label="<?php esc_attr_e( '首页简介', 'argon' ); ?>">
 			<div class="front-page-wrap">
 				<div class="front-page-hero">
-					<?php /* 左侧强调框：定位说明（青少年科创 / 教育产品），主题色实心块，和右侧产品卡组成一屏 */ ?>
-					<div class="front-page-hero-intro">
-						<div>
-							<p class="front-page-hero-kicker">STEM EDUCATION · PRODUCT DEVELOPMENT</p>
-							<h2 class="front-page-hero-title"><?php esc_html_e( '青少年科创与教育产品开发', 'argon' ); ?></h2>
-							<p class="front-page-hero-line"><?php esc_html_e( '专注青少年科技创新、智能硬件与教育产品开发，探索人工智能、电子技术、工程设计与项目式学习在教育场景中的应用。', 'argon' ); ?></p>
-							<p class="front-page-hero-line front-page-hero-line--sub"><?php esc_html_e( '通过产品开发、工程实践与课程设计，将科学知识和工程技术转化为真实的学习体验与创新成果。', 'argon' ); ?></p>
-						</div>
-						<a class="front-page-hero-more" href="<?php echo esc_url( $stem_url ); ?>"><?php esc_html_e( '了解更多', 'argon' ); ?> <span aria-hidden="true">↗</span></a>
-					</div>
-
-					<?php /* 右侧：主推产品，图标 + 一句话 + 两个出口（站内项目页 / App Store） */ ?>
+					<?php /* 左侧宽栏：主推产品，图标 + 一句话 + 两个出口（站内项目页 / App Store） */ ?>
 					<div class="front-page-hero-product">
 						<div>
 							<?php /* 用 Icon Composer 导出的玻璃材质版（外发光晕圈已裁掉，投影交给 CSS，缩小时不会发糊） */ ?>
@@ -62,6 +45,15 @@ get_header();
 							<a class="front-page-product-action" href="<?php echo esc_url( home_url( '/category/projets/fr-pp-memo/' ) ); ?>"><?php esc_html_e( '了解产品', 'argon' ); ?> <span aria-hidden="true">↗</span></a>
 							<a class="front-page-product-action" href="https://apps.apple.com/cn/app/id6760957823" target="_blank" rel="noopener">App Store <span aria-hidden="true">↗</span></a>
 						</div>
+					</div>
+
+					<?php /* 右侧窄栏：产品主张 + 一句说明 */ ?>
+					<div class="front-page-hero-intro">
+						<div>
+							<h2 class="front-page-hero-title"><?php esc_html_e( '创造有价值的产品', 'argon' ); ?></h2>
+							<p class="front-page-hero-line"><?php esc_html_e( '关注产品、设计、商业与创新，持续探索从想法到产品、从产品到价值的过程。', 'argon' ); ?></p>
+						</div>
+						<a class="front-page-hero-more" href="<?php echo esc_url( $more_url ); ?>"><?php esc_html_e( '了解更多', 'argon' ); ?> <span aria-hidden="true">↗</span></a>
 					</div>
 				</div>
 

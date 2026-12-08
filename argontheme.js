@@ -476,8 +476,40 @@ if (argonConfig.headroom == "true"){
 
 /*瀑布流布局*/
 var WATERFLOW_GAP = 10; // 横向列间距与纵向行间距共用这一个值，两轴才能一致
+var waterflowResizeObserver = window.ResizeObserver ? new ResizeObserver(function(){
+	scheduleWaterflow();
+}) : null;
+var waterflowObservedItems = typeof WeakSet == "function" ? new WeakSet() : null;
+
+function observeWaterflowItems($items){
+	if (!waterflowResizeObserver){
+		return;
+	}
+	$items.each(function(index, item){
+		if (waterflowObservedItems && waterflowObservedItems.has(item)){
+			return;
+		}
+		waterflowResizeObserver.observe(item);
+		if (waterflowObservedItems){
+			waterflowObservedItems.add(item);
+		}
+	});
+}
+
 function waterflowInit() {
 	if (argonConfig.waterflow_columns == "1") {
+		$("#primary").removeClass("waterflow").css("transition", "");
+		$("#main.article-list").removeClass("waterflow");
+		$(".waterflow-placeholder").remove();
+		return;
+	}
+	let $primary = $("#primary");
+	let $container = $("#main.article-list");
+	/* PJAX 只换 #primary 的内部内容，外层上一次留下的 waterflow class 和
+	   transition 会继续存在。进入首页或正文页时必须主动清掉。 */
+	if (!$container.length){
+		$primary.removeClass("waterflow").css("transition", "");
+		$(".waterflow-placeholder").remove();
 		return;
 	}
 	$("#main.article-list img").each(function(index, ele){
@@ -519,20 +551,19 @@ function waterflowInit() {
 		}
 		return res;
 	}
-	$("#primary").css("transition", "none")
-		.addClass("waterflow");
-	let $container = $("#main.article-list");
-	if (!$container.length){
-		return;
-	}
+	$primary.css("transition", "none");
 	let $items = $container.find("article.post:not(.no-results), .shuoshuo-preview-container");
+	/* PJAX 会换入一批新卡片，初始页面创建的 ResizeObserver 不认识它们。 */
+	observeWaterflowItems($items);
 	columns = Math.max(Math.min(columns, $items.length), 1);
 	let containerWidth = 0;
 	if (columns == 1) {
+		$primary.removeClass("waterflow");
 		$container.removeClass("waterflow");
 		$items.css("transition", "").css("position", "").css("width", "").css("top", "").css("left", "").css("margin", "");
 		$(".waterflow-placeholder").remove();
 	}else{
+		$primary.addClass("waterflow");
 		$container.addClass("waterflow");
 		/* 列宽用实测像素而不是 calc(百分比)，避免亚像素累积导致左右间距和上下间距对不上 */
 		containerWidth = $container[0].getBoundingClientRect().width;
@@ -576,21 +607,37 @@ function scheduleWaterflow(){
 	});
 }
 
+/* 冷启动时字体、懒加载内容、滚动条宽度可能在不同帧稳定。
+   分阶段重排不到 1 秒，每次都按卡片当前真实高度重新计算；最后一次完成后
+   不再轮询，后续尺寸变化交给 ResizeObserver。 */
+var waterflowSettleTimers = [];
+function settleWaterflow(){
+	waterflowSettleTimers.forEach(function(timer){
+		window.clearTimeout(timer);
+	});
+	waterflowSettleTimers = [];
+	[0, 60, 180, 420, 900].forEach(function(delay){
+		waterflowSettleTimers.push(window.setTimeout(scheduleWaterflow, delay));
+	});
+
+	if (document.fonts && document.fonts.ready){
+		document.fonts.ready.then(scheduleWaterflow);
+	}
+
+	$("#main.article-list img").each(function(index, image){
+		if (!image.complete){
+			$(image).one("load error", scheduleWaterflow);
+		}
+	});
+}
+
 waterflowInit();
+settleWaterflow();
 if (argonConfig.waterflow_columns != "1") {
 	/* 首次执行时字体和图片还没就位，卡片高度会偏大，排版完纵向就会出现十几像素的误差。
 	   页面的 load、字体就绪、卡片尺寸变化都要重排一次。 */
 	$(window).on("load", scheduleWaterflow);
 	$(window).resize(scheduleWaterflow);
-	if (document.fonts && document.fonts.ready) {
-		document.fonts.ready.then(scheduleWaterflow);
-	}
-	if (window.ResizeObserver) {
-		let waterflowObserver = new ResizeObserver(scheduleWaterflow);
-		$("#main.article-list article.post, #main.article-list .shuoshuo-preview-container").each(function(){
-			waterflowObserver.observe(this);
-		});
-	}
 	new MutationObserver(function(mutations, observer){
 		scheduleWaterflow();
 	}).observe(document.querySelector("#primary"), {
@@ -1900,6 +1947,18 @@ function syncArgonXdPageContext(){
 	let isFrontPage = document.querySelector(".front-page-main") !== null;
 	document.body.classList.toggle("argon-xd-front-page", isFrontPage);
 	document.body.classList.toggle("argon-xd-interior", !isFrontPage);
+
+	/* jquery-pjax-plus 对容器调用 .html()，不会替换 #primary 自身的 class。
+	   这里按新页面 DOM 修正外层，否则首页的通栏 class 会污染瀑布流，
+	   从内页返回首页时又会缺少首页 class。 */
+	let primary = document.getElementById("primary");
+	if (primary){
+		primary.classList.toggle("front-page-content-area", isFrontPage);
+		if (isFrontPage){
+			primary.classList.remove("waterflow");
+			primary.style.removeProperty("transition");
+		}
+	}
 	return isFrontPage;
 }
 
@@ -2124,6 +2183,7 @@ $(document).pjax("a[href]:not([no-pjax]):not(.no-pjax):not([target='_blank']):no
 	calcHumanTimesOnPage();
 	foldLongComments();
 	foldLongShuoshuo();
+	settleWaterflow();
 	$("html").trigger("resize");
 
 	if (typeof(window.pjaxLoaded) == "function"){
@@ -2136,7 +2196,7 @@ $(document).pjax("a[href]:not([no-pjax]):not(.no-pjax):not([target='_blank']):no
 
 	NProgress.done();
 }).on('pjax:end', function() {
-	waterflowInit();
+	scheduleWaterflow();
 	lazyloadInit();
 });
 

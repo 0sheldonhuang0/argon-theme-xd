@@ -19,7 +19,7 @@ body.argon-xd-front-page #content {
 	width: 100%;
 }
 
-.front-page-content-area {
+body.argon-xd-front-page #primary {
 	float: none !important;
 	margin: 0 !important;
 	max-width: none !important;
@@ -54,7 +54,7 @@ body.argon-xd-front-page #content {
 	padding: 100px 0 56px;
 }
 
-/* 首页首屏：左边定位说明（青少年科创 / 教育产品）+ 右边产品卡（FRMEMO）。
+/* 首页首屏：左边宽栏产品卡（FRMEMO）+ 右边窄栏产品主张。
    两栏等高，各自的 CTA 都压在框底，扫下来是一条基线。 */
 .front-page-hero {
 	align-items: stretch;
@@ -72,48 +72,26 @@ body.argon-xd-front-page #content {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	padding: 48px;
+	padding: 40px;
 }
 
-.front-page-hero-kicker {
-	font-size: .75rem;
-	font-weight: 700;
-	letter-spacing: .16em;
-	margin: 0;
-	opacity: .72;
-}
-
+/* 左右两张卡共用同一套文字节奏：说明文字与右侧 tagline 完全一致，
+   左侧标题只比右侧产品名大一档。 */
 .front-page-hero-title {
 	color: #fff;
-	font-size: clamp(1.75rem, 2.4vw, 2.3rem);
+	font-size: clamp(1.6rem, 2vw, 1.7rem);
 	font-weight: 650;
-	letter-spacing: -.03em;
-	line-height: 1.28;
-	margin: 26px 0 20px;
-	/* 标题较长时折行，让两行长度接近，不要第一行满满、第二行只剩两个词 */
-	text-wrap: balance;
+	letter-spacing: -.025em;
+	line-height: 1.35;
+	margin: 0;
 }
 
 .front-page-hero-line {
-	font-size: 1rem;
-	line-height: 1.9;
-	margin: 0;
-	opacity: .9;
-	/* 长段落折行后避免出现「最后一行只剩一两个字」 */
-	text-wrap: pretty;
-}
-
-/* 两段是不同的内容（定位 / 方法），不是同一句的续行，间距要拉开 */
-.front-page-hero-line + .front-page-hero-line {
-	margin-top: 14px;
-}
-
-/* 第二段退一档：第一段讲做什么，第二段讲怎么做。
-   靠字号 + 透明度拉层次，但别压太狠——底色是主题色，白字本来就吃对比度。 */
-.front-page-hero-line--sub {
-	font-size: .95rem;
-	line-height: 1.85;
-	opacity: .82;
+	color: rgba(255, 255, 255, .86);
+	font-size: .96rem;
+	line-height: 1.7;
+	margin: 8px 0 0;
+	max-width: 34rem;
 }
 
 .front-page-hero-more {
@@ -122,7 +100,7 @@ body.argon-xd-front-page #content {
 	color: #fff;
 	font-size: .95rem;
 	font-weight: 650;
-	margin-top: 40px;
+	margin-top: 36px;
 	padding-bottom: 3px;
 	text-decoration: none;
 	transition: border-color .2s ease;
@@ -335,11 +313,7 @@ html.darkmode .front-page-entry {
 
 	.front-page-hero-title {
 		font-size: 1.6rem;
-		margin: 20px 0 16px;
-	}
-
-	.front-page-hero-line {
-		font-size: .95rem;
+		margin: 0;
 	}
 
 	.front-page-hero-more {
